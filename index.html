@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salwa | Portofolio Pribadi</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+  body{background:#fff7ed;color:#1f2937;transition:.3s}
+  body.dark{background:#111827;color:#f9fafb}
+  header{background:#7c3aed;color:white;padding:60px 20px;text-align:center}
+  header h1{font-size:42px}
+  header p{margin-top:10px;opacity:.9}
+  .btn{background:white;color:#7c3aed;padding:10px 20px;border-radius:999px;text-decoration:none;font-weight:bold;display:inline-block;margin:10px 5px;border:none;cursor:pointer}
+  .btn-dark{background:#1f2937;color:white}
+  section{max-width:900px;margin:30px auto;padding:0 20px}
+  h2{margin-bottom:15px;color:#7c3aed}
+  .card{background:white;border:1px solid #e5e7eb;border-radius:16px;padding:20px;margin-bottom:15px;box-shadow:0 4px 12px rgba(0,0,0,.05)}
+  body.dark .card{background:#1f2937;border-color:#374151}
+  .filter-btn{padding:8px 16px;border-radius:999px;border:1px solid #7c3aed;background:white;color:#7c3aed;cursor:pointer;margin-right:8px;margin-bottom:10px}
+  .filter-btn.active{background:#7c3aed;color:white}
+  .project{display:none}
+  .project.show{display:block}
+  .tag{background:#ede9fe;color:#7c3aed;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:bold}
+  input,textarea{width:100%;padding:12px;margin-bottom:10px;border-radius:10px;border:1px solid #d1d5db}
+  .skill-bar{background:#e5e7eb;height:10px;border-radius:999px;overflow:hidden;margin:5px 0 15px}
+  .skill-fill{background:#7c3aed;height:100%;width:0;transition:1s}
+  footer{text-align:center;padding:30px;color:#9ca3af}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Halo, Aku Salwa 👋</h1>
+  <p>Mahasiswi Pendidikan Teknologi Informasi | Universitas Rokania<br>NIM 2505001 | Pasir Pengaraian, Rokan Hulu</p>
+  <a class="btn" href="#proyek">Lihat Proyekku</a>
+  <a class="btn" href="#kontak">Hubungi Aku</a>
+  <button class="btn btn-dark" onclick="toggleDark()">🌙 Dark Mode</button>
+</header>
+
+<section id="profil">
+  <h2>👩‍💻 Tentang Aku</h2>
+  <div class="card">
+    <p>Halo! Aku <b>Salwa</b>, mahasiswi PTI Universitas Rokania. Aku suka bikin website yang bermanfaat untuk UMKM, terutama di Rokan Hulu.</p><br>
+    <p>Aku bisa bantu bikin website company profile, toko online sederhana, dan sistem rekomendasi produk pakai Algoritma Apriori.</p>
+    <p style="margin-top:10px"><b>Fokusku:</b> Web Development, Data Mining, dan UMKM Digital</p>
+  </div>
+  <h2>🛠️ Skill-ku</h2>
+  <div class="card">
+    HTML & CSS <div class="skill-bar"><div class="skill-fill" data-width="90%"></div></div>
+    JavaScript <div class="skill-bar"><div class="skill-fill" data-width="75%"></div></div>
+    Laravel & PHP <div class="skill-bar"><div class="skill-fill" data-width="70%"></div></div>
+    Algoritma Apriori <div class="skill-bar"><div class="skill-fill" data-width="85%"></div></div>
+  </div>
+</section>
+
+<section id="proyek">
+  <h2>💼 Layanan & Proyekku</h2>
+  <button class="filter-btn active" onclick="filterProyek('all',this)">Semua</button>
+  <button class="filter-btn" onclick="filterProyek('web',this)">Website</button>
+  <button class="filter-btn" onclick="filterProyek('data',this)">Data Mining</button>
+  <button class="filter-btn" onclick="filterProyek('desain',this)">Desain</button>
+
+  <div class="card project web show">
+    <span class="tag">WEBSITE</span><h3 style="margin:10px 0">Web UMKM Rohul + Apriori</h3>
+    <p>Website UMKM Rokan Hulu lengkap dengan fitur rekomendasi produk: Jika beli Dodol Nenas, maka beli Gula Aren. Dibuat pakai Laravel.</p>
+    <p style="margin-top:10px">🔗 <b>Teknologi:</b> Laravel, MySQL, Tailwind</p>
+  </div>
+
+  <div class="card project data show">
+    <span class="tag">DATA MINING</span><h3 style="margin:10px 0">Analisis Pola Pembelian UMKM</h3>
+    <p>Penelitian pola pembelian produk lokal pakai Algoritma Apriori. Menghasilkan aturan Support, Confidence, dan Lift Ratio untuk strategi bundling.</p>
+    <p style="margin-top:10px">🔗 <b>Teknologi:</b> Python, Excel, Google Scholar</p>
+  </div>
+
+  <div class="card project desain show">
+    <span class="tag">DESAIN</span><h3 style="margin:10px 0">Desain Company Profile</h3>
+    <p>Desain company profile untuk UMKM agar terlihat profesional di Instagram dan WhatsApp Business.</p>
+    <p style="margin-top:10px">🔗 <b>Teknologi:</b> Canva, Figma</p>
+  </div>
+</section>
+
+<section id="kontak">
+  <h2>📩 Kontak Aku</h2>
+  <div class="card">
+    <p><b>Email:</b> salwa2505001@rokiania.ac.id</p>
+    <p><b>Lokasi:</b> Pasir Pengaraian, Rokan Hulu, Riau</p>
+    <p><b>GitHub:</b> github.com/salwasalwa123-sketch</p><br>
+    <input type="text" id="nama" placeholder="Nama kamu">
+    <input type="text" id="pesan" placeholder="Pesan untuk Salwa, misal: Tolong bikinkan web UMKM...">
+    <button class="btn" style="background:#25D366;color:white;width:100%" onclick="kirimWA()">Kirim via WhatsApp 💬</button>
+    <p id="hasil" style="margin-top:10px;font-weight:bold;color:green"></p>
+  </div>
+</section>
+
+<footer>© 2026 Salwa - 2505001 | Dibuat dengan bantuan AI</footer>
+
+<script>
+  window.onload = () => {
+    document.querySelectorAll('.skill-fill').forEach(el => {
+      el.style.width = el.getAttribute('data-width');
+    });
+  };
+  function filterProyek(kategori, btn){
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.project').forEach(p=>{
+      if(kategori==='all' || p.classList.contains(kategori)){ p.classList.add('show'); }
+      else { p.classList.remove('show'); }
+    });
+  }
+  function toggleDark(){ document.body.classList.toggle('dark'); }
+  function kirimWA(){
+    let nama = document.getElementById('nama').value || 'Halo';
+    let pesan = document.getElementById('pesan').value || 'Aku mau tanya tentang portofolio kamu';
+    document.getElementById('hasil').innerText = 'Terima kasih '+nama+'! Pesanmu siap dikirim...';
+    let nomor = '6280000000000';
+    let url = 'https://wa.me/'+nomor+'?text=Halo Salwa, aku '+nama+'. '+pesan;
+    window.open(url,'_blank');
+  }
+</script>
+</body>
+</html>
